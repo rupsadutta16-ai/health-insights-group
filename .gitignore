@@ -1,0 +1,15 @@
+# R specific files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Project Generated Files
+R_libraries/
+
+# Documentation/Reports (Excluding as requested)
+reports/
+
+# OS specific files
+Thumbs.db
+.DS_Store
