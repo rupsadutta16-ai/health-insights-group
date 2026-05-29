@@ -8,7 +8,7 @@
 cat("\n--- HEART ATTACK RISK PREDICTION PROJECT ---\n")
 cat("Initializing libraries and sourcing scripts...\n")
 
-# Use a local folder for packages to avoid permission issues in Program Files
+# Use a local folder for packages to avoid permission issues
 lib_dir <- file.path(getwd(), "R_libraries")
 if(!dir.exists(lib_dir)) dir.create(lib_dir)
 .libPaths(c(lib_dir, .libPaths()))
@@ -31,6 +31,9 @@ library(corrplot)
 source("R/data_cleaning.R")
 source("R/visualization.R")
 source("R/logistic_model.R")
+
+# Create folder for saved models if it doesn't exist
+if(!dir.exists("models")) dir.create("models")
 
 # 2. DATA PREPROCESSING
 cat("\n[STEP 1] Data Preprocessing\n")
@@ -71,4 +74,15 @@ cat("============================================\n")
 cat("\n[STEP 6] Analyzing Feature Importance\n")
 plot_feature_importance(chd_model)
 
-cat("\nProject Execution Complete! All results and plots are saved in the 'plots/' folder.\n")
+# 8. SAVE MODEL FOR DEMONSTRATION
+cat("\n[STEP 7] Saving Model for Live Demonstration\n")
+saveRDS(chd_model, "models/heart_model.rds")
+
+# Save scaling parameters (important for new predictions)
+# We need to scaling info to process new patient data correctly
+continuous_vars <- c("age", "cigsPerDay", "totChol", "sysBP", "diaBP", "BMI", "heartRate", "glucose", "education")
+scale_params <- lapply(df_original[continuous_vars], function(x) list(mean = mean(x, na.rm=T), sd = sd(x, na.rm=T)))
+saveRDS(scale_params, "models/scale_params.rds")
+
+cat("\nProject Execution Complete! All results are saved.\n")
+cat("You can now run 'predict_demo.R' for a live demo.\n")

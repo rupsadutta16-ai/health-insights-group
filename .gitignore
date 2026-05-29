@@ -6,6 +6,7 @@
 
 # Project Generated Files
 R_libraries/
+models/
 
 # Documentation/Reports (Excluding as requested)
 reports/
